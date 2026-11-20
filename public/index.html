@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a1b">
+  <title>LocalPay Agent · Textile FX</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="LocalPay Agent home"><span class="brand-mark">↗</span><span>local<span class="brand-light">pay</span></span></a>
+      <span class="network"><i></i> CELO MAINNET · REAL TOKENS</span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">TEXTILE FX · PAY A REAL SUPPLIER</p>
+        <h1>Dollar in.<br><em>Local pay out.</em></h1>
+        <p class="intro">A review-first flow for one specific payout: get a firm Textile quote, convert USDT on Celo, then send the exact local-currency token amount to your recipient.</p>
+      </div>
+      <div class="route-art" aria-hidden="true">
+        <div class="coin dollar">USDT</div><div class="path"><span>Textile RFQ</span></div><div class="coin local">LOCAL</div>
+        <div class="payout-line"><span>your wallet</span><b>→</b><span>recipient</span></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="task-title">
+      <div class="panel-head"><div><p class="eyebrow">THE JOB</p><h2 id="task-title">Prepare a supplier payout</h2></div><span class="badge">No auto-signing</span></div>
+      <div class="form-grid">
+        <label class="field"><span>Pay out in</span><select id="asset"><option value="wARS">Argentina · wARS</option><option value="cNGN">Nigeria · cNGN</option><option value="wBRL">Brazil · wBRL</option><option value="wCOP">Colombia · wCOP</option><option value="wMXN">Mexico · wMXN</option><option value="IDRX">Indonesia · IDRX</option></select></label>
+        <label class="field"><span>Recipient should get</span><div class="input-wrap"><span id="asset-unit">wARS</span><input id="amount" inputmode="decimal" autocomplete="off" placeholder="e.g. 100" aria-label="Amount of local currency to pay" required></div></label>
+        <label class="field full"><span>Recipient name or business</span><input id="recipient-label" class="plain-input" autocomplete="off" maxlength="100" placeholder="Use the real recipient’s name"></label>
+        <label class="field full"><span>What is this payout for?</span><input id="job" class="plain-input" autocomplete="off" maxlength="160" placeholder="A real invoice, service or job"></label>
+        <label class="field full"><span>Recipient wallet</span><input id="recipient" class="plain-input" autocomplete="off" spellcheck="false" placeholder="0x…"></label>
+      </div>
+      <label class="check-row"><input id="external-confirm" type="checkbox"><span>This is a real person or business outside my team, for a real job—not a self-payment or test transfer.</span></label>
+      <div class="actions">
+        <button id="connect" class="button secondary" type="button">Connect wallet</button>
+        <span id="wallet-state" class="wallet-state">No wallet connected</span>
+      </div>
+      <div class="actions main-actions">
+        <button id="preview" class="button secondary" type="button">Get indicative preview</button>
+        <button id="firm-quote" class="button primary" type="button" disabled>Request firm quote</button>
+      </div>
+      <a class="safe-demo-link" href="/demo">View offline walkthrough →</a>
+      <p class="hint">Preview is free and indicative. A firm quote temporarily reserves maker liquidity. Neither moves funds. This is an onchain token transfer—not a bank payout or proof of off-chain delivery.</p>
+      <div id="preview-result" class="preview-result" hidden></div>
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="quote-panel" class="panel quote-panel" hidden>
+      <div class="panel-head"><div><p class="eyebrow">FIRM QUOTE · REVIEW BEFORE EACH STEP</p><h2>Your exact payout plan</h2></div><button id="cancel-quote" class="link-button" type="button">Release quote</button></div>
+      <div class="quote-grid">
+        <div class="quote-cell"><span>Recipient receives</span><strong id="quote-receives">—</strong></div>
+        <div class="quote-cell"><span>Maximum total USDT debit</span><strong id="quote-debit">—</strong></div>
+        <div class="quote-cell"><span>Protocol fee (included in debit)</span><strong id="quote-fee">—</strong></div>
+        <div class="quote-cell"><span>Accept by</span><strong id="quote-expiry">—</strong></div>
+      </div>
+      <div class="recipient-chip"><span>Recipient</span><strong id="recipient-label-view">—</strong><code id="recipient-view">—</code></div>
+      <p class="job-view"><b>Job:</b> <span id="job-view">—</span></p>
+      <p class="warning"><b>Real Celo mainnet only.</b> Wallet approval and the swap are separate signatures. The conversion tag is appended before the swap is signed. Local payout is a third, separate wallet confirmation.</p>
+      <div id="steps" class="steps">
+        <article class="step-card"><span class="step-number">1</span><div><h3>Check USDT allowance</h3><p>Reads your allowance. If needed, reset an older allowance to zero, then approve only the exact quoted debit; each is a separate wallet confirmation.</p><button id="check-allowance" class="button secondary" type="button">Check allowance and balance</button><button id="reset-usdt" class="button secondary" type="button" disabled>Reset old allowance to zero</button><button id="approve-usdt" class="button primary" type="button" disabled>Approve exact USDT debit</button></div></article>
+        <article id="swap-step" class="step-card muted"><span class="step-number">2</span><div><h3>Review and confirm the conversion</h3><p>Enabled only after the exact USDT allowance is in place. The complete Textile transaction is tagged before signing; your wallet may show a contract call, not a payment summary.</p><button id="send-swap" class="button primary" type="button" disabled>Confirm swap in wallet</button></div></article>
+        <article id="settlement-step" class="step-card muted"><span class="step-number">3</span><div><h3>Verify settlement, then pay</h3><p>Wait for Textile to report the swap filled. The recipient transfer is a separate transaction.</p><button id="check-settlement" class="button secondary" type="button" disabled>Check settlement</button><button id="send-payout" class="button primary" type="button" disabled>Confirm local payout</button></div></article>
+      </div>
+      <div id="receipt-links" class="receipt-links" hidden></div>
+      <div class="quote-report-row"><p id="quote-report" class="quote-report" hidden></p><button id="retry-swap-report" class="button secondary" type="button" hidden>Retry swap report</button></div>
+      <p class="hint">This page keeps the quote in memory only. Refreshing or closing it loses the local session; it never stores keys or tokens.</p>
+    </section>
+
+    <section class="guardrails">
+      <div class="shield">✓</div><div><p class="eyebrow">THE UPGRADE OVER A PREVIEW</p><h2>Every move is explicit</h2></div>
+      <div class="guard-grid">
+        <p>Textile’s Celo testnet corridor is unavailable. This quote and any swap use Celo mainnet assets and can cost real USDT and gas. Only proceed for an actual payout you intend to make.</p>
+        <p>No secret key leaves your wallet. The quote proof moves no funds; approval, swap and recipient payout each require their own wallet confirmation. No retries are automatic.</p>
+      </div>
+      <p class="disclosure">An exact-output quote is not a fixed fiat price promise. Maker liquidity can disappear; the quote expires at its displayed time. This sends tokens to a wallet address; it does not confirm that the person can redeem them for local cash. Payout goes only to the address you enter.</p>
+    </section>
+    <footer><span>LOCALPAY AGENT · PROTOTYPE</span><span>Event tag: <code id="attribution-code">loading</code></span></footer>
+  </main>
+</body>
+</html>

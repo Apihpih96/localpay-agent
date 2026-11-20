@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10201d">
+  <title>LocalPay Agent — Offline walkthrough</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10201d;--panel:#1b302b;--line:#315148;--ink:#f0f5ef;--muted:#a8bbb2;--mint:#a5e5c0;--gold:#f2cb84;--red:#e8a6a0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#25483c 0,transparent 44%),var(--bg);color:var(--ink);min-height:100vh;padding:24px 16px}
+    main{width:min(100%,700px);margin:auto}.brand{font-size:.8rem;letter-spacing:.16em;color:var(--mint);font-weight:750}.hero{padding:38px 0 22px}h1{font-size:clamp(2.3rem,10vw,4rem);line-height:1.02;letter-spacing:-.055em;margin:10px 0 14px}.hero p,.copy{color:var(--muted)}.panel{background:linear-gradient(145deg,#1d352f,#172923);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,34px);box-shadow:0 20px 70px #06110e66}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{border:1px solid #876c40;border-radius:999px;padding:5px 10px;color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.08em}.count{color:var(--muted);font-size:.8rem}.track{height:5px;background:#31483f;border-radius:10px;margin:20px 0 28px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#85d8aa,#f2cb84);transition:width .25s ease}.step{min-height:190px}.eyebrow{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mint);font-weight:750;margin:0 0 10px}.step h2{font-size:clamp(1.7rem,7vw,2.5rem);line-height:1.1;margin:0 0 12px;letter-spacing:-.035em}.copy{max-width:58ch;margin:0}.controls{display:flex;gap:12px;margin-top:28px}button{font:inherit;border:0;border-radius:13px;padding:13px 18px;font-weight:750;cursor:pointer}.primary{background:var(--mint);color:#10201d;flex:1}.secondary{background:#2a443c;color:var(--ink);border:1px solid #45675b}.secondary:disabled{opacity:.4;cursor:default}.result{display:none;border:1px solid #516d4e;border-radius:14px;background:#243c2d;padding:14px;margin-top:20px;color:#d7efce}.foot{font-size:.78rem;color:var(--muted);margin:17px 3px 0}.foot strong{color:var(--gold)}
+    @media(max-width:420px){body{padding:18px 12px}.hero{padding-top:30px}.controls{flex-wrap:wrap}.primary{min-width:100%}.secondary{flex:1}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand">LOCALPAY · TEXTILE FX</div>
+  <header class="hero"><p class="eyebrow">A guided, no-risk preview</p><h1>See every step<br>before anything moves.</h1><p>This standalone walkthrough works offline. It does not connect a wallet, request a quote, contact a server, sign, or send a transaction.</p></header>
+  <section class="panel" aria-live="polite">
+    <div class="top"><span id="badge" class="pill">SAFE PREVIEW</span><span id="count" class="count">Ready</span></div>
+    <div class="track"><div id="fill" class="fill"></div></div>
+    <div class="step"><p class="eyebrow" id="eyebrow">THE FLOW</p><h2 id="title">See the sequence before connecting anything</h2><p id="copy" class="copy">Start to preview a narrow, user-controlled supplier payout—from a real job through an independently reviewed recipient transfer.</p></div>
+    <div id="result" class="result">Walkthrough complete. This was an offline illustration only—not a quote, payment, or hackathon transaction.</div>
+    <div class="controls"><button id="back" class="secondary" disabled>Back</button><button id="next" class="primary">Start walkthrough</button></div>
+  </section>
+  <p class="foot"><strong>SIMULATION ONLY.</strong> Sample details are fictional. No live price or recipient is shown.</p>
+</main>
+<script>
+const steps=[
+ ['THE JOB','Name a real job','A supplier payout for a named person or business outside the team. This sample uses fictional details.','SIMULATED · TASK'],
+ ['PREVIEW','Preview the corridor','Show an indicative USDT-to-local-token estimate. This walkthrough requests no firm maker quote.','SIMULATED · PREVIEW'],
+ ['QUOTE','Review a firm quote','The real flow would show exact output, total USDT debit, fee and expiry. This example invents no live price.','SIMULATED · NO QUOTE'],
+ ['ALLOWANCE','Check exact allowance','Read the USDT balance and Textile-reactor allowance. Any real approval is limited to the quoted debit and needs its own wallet confirmation.','SIMULATED · NO WALLET'],
+ ['CONVERSION','Confirm tagged conversion','The real app would show a Textile conversion on Celo mainnet with the event tag. This walkthrough signs and broadcasts nothing.','SIMULATED · NO TRANSACTION'],
+ ['SETTLEMENT','Verify settlement','The real flow waits for Textile to report a fill and checks the amount and swap hash before enabling payout.','SIMULATED · NO SETTLEMENT'],
+ ['PAYOUT','Review the recipient transfer','A separate local-token transfer requires its own wallet confirmation. This final step is only a clickable mock.','SIMULATED · NO PAYMENT']
+];
+let index=-1;const $=id=>document.getElementById(id);
+function render(){const s=steps[index];$('back').disabled=index<=0;$('next').textContent=index<0?'Start walkthrough':index===steps.length-1?'Restart walkthrough':'Next simulated step';$('count').textContent=index<0?'Ready':`STEP ${index+1} OF ${steps.length}`;$('fill').style.width=index<0?'0%':`${(index+1)/steps.length*100}%`;$('eyebrow').textContent=s?s[0]:'THE FLOW';$('title').textContent=s?s[1]:'See the sequence before connecting anything';$('copy').textContent=s?s[2]:'Start to preview a narrow, user-controlled supplier payout—from a real job through an independently reviewed recipient transfer.';$('badge').textContent=s?s[3]:'SAFE PREVIEW';$('result').style.display=index===steps.length-1?'block':'none'}
+$('next').addEventListener('click',()=>{index=index>=steps.length-1?0:index+1;render()});$('back').addEventListener('click',()=>{if(index>0)index--;render()});render();
+</script>
+</body>
+</html>
