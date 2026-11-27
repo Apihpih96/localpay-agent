@@ -46,4 +46,4 @@ The proposed target is the Stablecoin Corridors (Textile FX) track at [Agents Op
 
 The event attribution value is secret-like project configuration: enter it only in the local environment as `CELO_ATTRIBUTION_CODE`; never commit it or reuse a tag from another event.
 
-ERC-8004 identity: `registration/agent-registration.pre-register.json` is the unregistered metadata draft for it (YC `active: false`). It becomes a registered, mint-ready record once you sign the registration with your wallet; until then no agent ID is claimed here.
+ERC-8004 identity: the unregistered metadata draft is `registration/agent-registration.pre-register.json`, also hosted at https://apihpih96.github.io/localpay-agent/agent-registration.json (`active: false` until registered). It becomes a registered, mint-ready record once you sign the registration with your wallet; until then no agent ID is claimed here.
