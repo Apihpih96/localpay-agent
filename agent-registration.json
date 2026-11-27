@@ -1,0 +1,14 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "LocalPay Agent",
+  "description": "A Celo prototype for a Textile FX USDT to IDRX payout flow: indicative preview, firm quote, then separate wallet-confirmed conversion and recipient payout steps. The hosted endpoint is a self-contained offline walkthrough of the sequence. The wallet flow runs locally (loopback-only) and has not completed a live payout.",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://apihpih96.github.io/localpay-agent/offline-demo.html"
+    }
+  ],
+  "x402Support": false,
+  "active": false,
+  "supportedTrust": []
+}
