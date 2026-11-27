@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a1b">
+  <title>LocalPay · Offline walkthrough</title>
+  <link rel="stylesheet" href="/demo.css">
+  <script type="module" src="/demo.js"></script>
+</head>
+<body>
+  <main class="demo-shell">
+    <header><a href="/">← LocalPay Agent</a><span>TEXTILE FX · SAFE WALKTHROUGH</span></header>
+    <section class="hero">
+      <p class="eyebrow">OFFLINE · FICTIONAL EXAMPLE</p>
+      <h1>One payout.<br><em>Three clear approvals.</em></h1>
+      <p>This click-through illustrates the intended steps. It does not connect a wallet, contact Textile, fetch prices, create a quote, sign, broadcast or pay.</p>
+    </section>
+    <section class="card" aria-labelledby="walkthrough-title">
+      <div class="card-head"><div><p class="eyebrow">YOUR WALKTHROUGH</p><h2 id="walkthrough-title">A review-first Celo corridor</h2></div><span class="sim-badge">SIMULATED ONLY</span></div>
+      <div class="progress"><span id="progress-fill"></span></div>
+      <div class="step-meta"><span id="step-counter">Ready</span><span>NO NETWORK CALLS</span></div>
+      <article id="step-card" class="step-card" aria-live="polite">
+        <span class="step-icon">↗</span><div><p id="step-badge" class="step-badge">SAFE PREVIEW</p><h3 id="step-title">See the sequence before connecting anything</h3><p id="step-body">Start the offline walkthrough to see where the quote, exact allowance, tagged conversion, settlement check and separate payout fit.</p></div>
+      </article>
+      <div class="button-row"><button id="back" class="button secondary" type="button" disabled>Back</button><button id="next" class="button primary" type="button">Start walkthrough</button></div>
+      <p id="result" class="result" hidden></p>
+    </section>
+    <aside class="guardrail"><strong>Nothing here is contest activity.</strong> The example uses no real recipient, token amount, wallet, RFQ, mainnet transaction or payout.</aside>
+    <footer><span>Local prototype · offline only</span><span>No keys or funds involved</span></footer>
+  </main>
+</body>
+</html>
