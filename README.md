@@ -4,9 +4,11 @@ A guided prototype for a user-confirmed Celo mainnet local-currency-token payout
 
 This is not a general autonomous agent. Each transaction requires its own wallet confirmation. The app does not connect to a bank or verify off-chain delivery; it transfers an onchain token to the named address.
 
+**Live demo:** [LocalPay offline walkthrough](https://apihpih96.github.io/localpay-agent/offline-demo.html) — hosted on GitHub Pages and self-contained; no wallet, quote, or network calls. The full wallet flow stays local-only (see Run locally).
+
 ## Status
 
-This is a local prototype with an offline walkthrough and 31 passing local tests. No live firm quote, swap, recipient payout, public deployment, event registration or agent identity has been completed. The offline walkthrough is simulated and makes no wallet or network calls.
+This is a local prototype with an offline walkthrough and 31 passing local tests. No live firm quote, swap, recipient payout, event registration or agent identity has been completed. The static offline walkthrough is publicly hosted; the full wallet flow remains local-only.
 
 ## Run locally
 
