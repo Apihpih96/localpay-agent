@@ -8,7 +8,7 @@ This is not a general autonomous agent. Each transaction requires its own wallet
 
 ## Status
 
-This is a local prototype with an offline walkthrough and 31 passing local tests. No live firm quote, swap, recipient payout, event registration or agent identity has been completed. The static offline walkthrough is publicly hosted; the full wallet flow remains local-only.
+This is a local prototype with an offline walkthrough and 31 passing local tests. ERC-8004 registration is live on Celo mainnet (agent ID 10180), but no live firm quote, swap, recipient payout or event registration has been completed. The static offline walkthrough is publicly hosted; the full wallet flow remains local-only.
 
 ## Run locally
 
@@ -42,8 +42,8 @@ Open `http://127.0.0.1:4174` in a browser with an EIP-1193 wallet. The local ser
 
 ## Event readiness
 
-The proposed target is the Stablecoin Corridors (Textile FX) track at [Agents Open for Business](https://www.loops.house/agents-open-for-business). A qualifying entry still needs its event enrollment/tag, a genuine paid job and independent recipient, an ERC-8004 identity, a public repository, and the remaining official entry requirements. Enrollment issues the attribution tag; it must be wired into the app before any transaction intended to count. Do not claim a live payout or submission until the relevant steps are completed and verified.
+The proposed target is the Stablecoin Corridors (Textile FX) track at [Agents Open for Business](https://www.loops.house/agents-open-for-business). A qualifying entry still needs its event enrollment/tag, a genuine paid job and independent recipient, a public repository, and the remaining official entry requirements. Enrollment issues the attribution tag; it must be wired into the app before any transaction intended to count. Do not claim a live payout or submission until the relevant steps are completed and verified.
 
 The event attribution value is secret-like project configuration: enter it only in the local environment as `CELO_ATTRIBUTION_CODE`; never commit it or reuse a tag from another event.
 
-ERC-8004 identity: the unregistered metadata draft is `registration/agent-registration.pre-register.json`, also hosted at https://apihpih96.github.io/localpay-agent/agent-registration.json (`active: false` until registered). It becomes a registered, mint-ready record once you sign the registration with your wallet; until then no agent ID is claimed here.
+ERC-8004 identity (registered): agent ID 10180 on Celo mainnet Identity Registry `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`, registered 2026-11-29 16:55 UTC from wallet `0x465CE2143392B99d1420c0CD6d11ec9bAf586edE`; transaction https://celoscan.io/tx/0xec31be70917757712cc86710fa05148bc49efe39f4250bde64898bd784f5b777, block 84070554. Metadata is `registration/agent-registration.json` (pre-registration draft kept at `registration/agent-registration.pre-register.json`), also hosted at https://apihpih96.github.io/localpay-agent/agent-registration.json (`active: true`).

@@ -9,6 +9,17 @@
     }
   ],
   "x402Support": false,
-  "active": false,
-  "supportedTrust": []
+  "active": true,
+  "supportedTrust": [],
+  "registration": {
+    "chain": "celo",
+    "registry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+    "agentId": 10180,
+    "owner": "0x465CE2143392B99d1420c0CD6d11ec9bAf586edE",
+    "txHash": "0xec31be70917757712cc86710fa05148bc49efe39f4250bde64898bd784f5b777",
+    "txUrl": "https://celoscan.io/tx/0xec31be70917757712cc86710fa05148bc49efe39f4250bde64898bd784f5b777",
+    "block": 84070554,
+    "registeredAt": "2026-11-29T16:55:12Z",
+    "agentURI": "https://apihpih96.github.io/localpay-agent/agent-registration.json"
+  }
 }
